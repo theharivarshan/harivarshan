@@ -34,8 +34,8 @@
                     colors: {
                         void: '#030305',
                         panel: '#0a0a0f',
-                        cyan: '#00ffa3',   /* Neon Emerald / Mint */
-                        purple: '#ffd700', /* Sunset Gold */
+                        cyan: 'rgb(var(--accent-1-rgb) / <alpha-value>)',   /* Primary Accent (Default: Emerald) */
+                        purple: 'rgb(var(--accent-2-rgb) / <alpha-value>)', /* Secondary Accent (Default: Gold) */
                         silver: '#94a3b8',
                         white: '#f8fafc'
                     }
@@ -45,16 +45,28 @@
     </script>
 
     <style>
+        :root {
+            --accent-1: #00ffa3;
+            --accent-2: #ffd700;
+            --accent-1-rgb: 0 255 163;
+            --accent-2-rgb: 255 215 0;
+            --accent-1-comma: 0, 255, 163;
+            --accent-2-comma: 255, 215, 0;
+            --bg-main: #030305;
+            --text-main: #94a3b8;
+        }
+
         html, body {
-            background-color: #030305;
-            color: #94a3b8;
+            background-color: var(--bg-main);
+            color: var(--text-main);
             overflow-x: hidden;
             max-width: 100%;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #030305; }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #00ffa3, #ffd700); border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--accent-1), var(--accent-2)); border-radius: 10px; }
 
         /* Custom Kinetic Ribbon & Vector Nib Pointer - Desktop / Mouse Devices Only */
         @media (pointer: fine) {
@@ -90,11 +102,11 @@
                 transform-origin: 2px 2px;
                 transform: translate(-2px, -2px) scale(1);
                 transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
-                filter: drop-shadow(0 0 8px rgba(0, 255, 163, 0.55));
+                filter: drop-shadow(0 0 8px rgba(var(--accent-1-comma), 0.55));
             }
             .kinetic-cursor.is-hovering .kinetic-cursor-nib {
                 transform: translate(-2px, -2px) scale(1.18) rotate(-8deg);
-                filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.75));
+                filter: drop-shadow(0 0 12px rgba(var(--accent-2-comma), 0.75));
             }
             .kinetic-cursor.is-clicking .kinetic-cursor-nib {
                 transform: translate(-2px, -2px) scale(0.84) rotate(4deg);
@@ -102,19 +114,19 @@
 
             .kinetic-cursor-nib .nib-body {
                 fill: rgba(3, 3, 5, 0.9);
-                stroke: #00ffa3;
+                stroke: var(--accent-1);
                 transition: stroke 0.25s ease, fill 0.25s ease;
             }
             .kinetic-cursor-nib .nib-accent {
-                fill: #ffd700;
+                fill: var(--accent-2);
                 transition: fill 0.25s ease;
             }
             .kinetic-cursor.is-hovering .kinetic-cursor-nib .nib-body {
-                stroke: #ffd700;
-                fill: rgba(255, 215, 0, 0.16);
+                stroke: var(--accent-2);
+                fill: rgba(var(--accent-2-comma), 0.16);
             }
             .kinetic-cursor.is-hovering .kinetic-cursor-nib .nib-accent {
-                fill: #00ffa3;
+                fill: var(--accent-1);
             }
 
             /* Orbiting Solar Halo that blooms around the tip on interactive hover */
@@ -192,14 +204,14 @@
 
         .glass-card.interactive-card:hover {
             transform: translateY(-6px);
-            border-color: rgba(0, 255, 163, 0.35);
-            box-shadow: 0 15px 35px -10px rgba(0, 255, 163, 0.16), inset 0 0 20px rgba(0, 255, 163, 0.05);
+            border-color: rgba(var(--accent-1-comma), 0.35);
+            box-shadow: 0 15px 35px -10px rgba(var(--accent-1-comma), 0.16), inset 0 0 20px rgba(var(--accent-1-comma), 0.05);
             background: rgba(15, 15, 22, 0.85);
         }
 
         .glass-card.interactive-card.purple-hover:hover {
-            border-color: rgba(255, 215, 0, 0.35);
-            box-shadow: 0 15px 35px -10px rgba(255, 215, 0, 0.16), inset 0 0 20px rgba(255, 215, 0, 0.05);
+            border-color: rgba(var(--accent-2-comma), 0.35);
+            box-shadow: 0 15px 35px -10px rgba(var(--accent-2-comma), 0.16), inset 0 0 20px rgba(var(--accent-2-comma), 0.05);
         }
 
         .card-icon {
@@ -207,6 +219,39 @@
         }
         .glass-card:hover .card-icon {
             transform: scale(1.15) rotate(-5deg);
+        }
+
+        /* Tactile Hover Effects for Tools & Skills Pills */
+        .skill-pill {
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.28s ease,
+                        background-color 0.28s ease,
+                        box-shadow 0.28s ease,
+                        color 0.28s ease;
+        }
+        .skill-pill:hover {
+            transform: translateY(-3px) scale(1.04);
+            border-color: rgba(var(--accent-1-comma), 0.75);
+            background: rgba(var(--accent-1-comma), 0.14);
+            box-shadow: 0 8px 20px -6px rgba(var(--accent-1-comma), 0.35),
+                        inset 0 0 12px rgba(var(--accent-1-comma), 0.12);
+            color: var(--accent-1);
+        }
+        .skill-pill.skill-pill-alt:hover {
+            border-color: rgba(var(--accent-2-comma), 0.75);
+            background: rgba(var(--accent-2-comma), 0.14);
+            box-shadow: 0 8px 20px -6px rgba(var(--accent-2-comma), 0.35),
+                        inset 0 0 12px rgba(var(--accent-2-comma), 0.12);
+            color: var(--accent-2);
+        }
+        html.light-mode .skill-pill:hover {
+            background: rgba(var(--accent-1-comma), 0.12);
+            color: var(--accent-1) !important;
+        }
+        html.light-mode .skill-pill.skill-pill-alt:hover {
+            background: rgba(var(--accent-2-comma), 0.14);
+            color: var(--accent-2) !important;
         }
 
         /* Image Card Hover */
@@ -220,21 +265,21 @@
 
         /* Text Gradients */
         .text-neon {
-            background: linear-gradient(135deg, #ffffff, #00ffa3);
+            background: linear-gradient(135deg, #ffffff, var(--accent-1));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
         .text-plasma {
-            background: linear-gradient(135deg, #ffffff, #ffd700);
+            background: linear-gradient(135deg, #ffffff, var(--accent-2));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        /* Animated Gradient Titles (Mint -> Gold -> Mint) */
+        /* Animated Gradient Titles */
         .animate-gradient-text {
-            background: linear-gradient(to right, #00ffa3, #ffd700, #00ffa3);
+            background: linear-gradient(to right, var(--accent-1), var(--accent-2), var(--accent-1));
             background-size: 200% auto;
             color: transparent;
             -webkit-background-clip: text;
@@ -244,6 +289,89 @@
         @keyframes moveGradient {
             0% { background-position: 0% center; }
             100% { background-position: 200% center; }
+        }
+
+        /* Light Mode Theme Overrides */
+        html.light-mode {
+            --bg-main: #f4f7fb;
+            --text-main: #475569;
+        }
+        html.light-mode nav,
+        html.light-mode footer {
+            background-color: rgba(248, 250, 252, 0.92) !important;
+            border-color: rgba(15, 23, 42, 0.08) !important;
+        }
+        html.light-mode .glass-card {
+            background: rgba(255, 255, 255, 0.84);
+            border-color: rgba(15, 23, 42, 0.09);
+            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+        }
+        html.light-mode .glass-card::after {
+            background: linear-gradient(90deg, transparent, rgba(var(--accent-1-comma), 0.12), transparent);
+        }
+        html.light-mode .glass-card.interactive-card:hover {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 16px 32px -12px rgba(var(--accent-1-comma), 0.22);
+        }
+        html.light-mode .glass-card.interactive-card.purple-hover:hover {
+            box-shadow: 0 16px 32px -12px rgba(var(--accent-2-comma), 0.22);
+        }
+        html.light-mode .text-white {
+            color: #0f172a !important;
+        }
+        html.light-mode .text-white\/90 {
+            color: #1e293b !important;
+        }
+        html.light-mode .text-silver {
+            color: #475569 !important;
+        }
+        html.light-mode .text-silver\/60 {
+            color: #64748b !important;
+        }
+        html.light-mode .bg-void {
+            background-color: #ffffff !important;
+        }
+        html.light-mode .bg-white\/5 {
+            background-color: rgba(15, 23, 42, 0.04) !important;
+        }
+        html.light-mode .border-white\/5,
+        html.light-mode .border-white\/10 {
+            border-color: rgba(15, 23, 42, 0.1) !important;
+        }
+        html.light-mode .list-hover-item:hover {
+            background-color: rgba(15, 23, 42, 0.04);
+        }
+        html.light-mode .text-neon {
+            background: linear-gradient(135deg, #0f172a, var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        html.light-mode .text-plasma {
+            background: linear-gradient(135deg, #0f172a, var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Keep spotlight image captions crisp white over dark photo gradients */
+        html.light-mode .img-card .text-white,
+        html.light-mode #loader .text-white {
+            color: #f8fafc !important;
+        }
+        html.light-mode .kinetic-cursor-nib .nib-body {
+            fill: rgba(255, 255, 255, 0.92);
+        }
+        html.light-mode #kinetic-landscape {
+            opacity: 0.45;
+        }
+
+        /* Color Wheel Gradient Picker Popover */
+        .wheel-trigger-ring {
+            background: conic-gradient(#00ffa3, #00d2ff, #7c3aed, #ff2e93, #ffd700, #00ffa3);
+        }
+        #gradientWheelCanvas {
+            cursor: crosshair;
+            touch-action: none;
         }
 
         /* Smooth Scroll Reveal */
@@ -298,7 +426,7 @@
         /* Custom Panel Scrollbar */
         .custom-scrollbar::-webkit-scrollbar { width: 4px; display: block; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 255, 163, 0.35); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(var(--accent-1-comma), 0.35); border-radius: 4px; }
 
         /* Infinite Scrolling Highlights Marquee */
         .highlights-mask {
@@ -359,15 +487,15 @@
         <!-- Spinning Solar Halo (appears on hover) -->
         <div class="kinetic-cursor-halo">
             <svg viewBox="0 0 40 40" class="w-full h-full" fill="none">
-                <circle cx="20" cy="20" r="16" stroke="#ffd700" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.85" />
-                <circle cx="20" cy="4" r="2" fill="#00ffa3" />
-                <circle cx="20" cy="36" r="2" fill="#ffd700" />
+                <circle cx="20" cy="20" r="16" stroke="var(--accent-2)" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.85" />
+                <circle cx="20" cy="4" r="2" fill="var(--accent-1)" />
+                <circle cx="20" cy="36" r="2" fill="var(--accent-2)" />
             </svg>
         </div>
         <!-- Sleek Vector Nib / Dart Pointer -->
         <svg viewBox="0 0 28 28" class="kinetic-cursor-nib" fill="none" stroke-linejoin="round" stroke-linecap="round">
             <path class="nib-body" d="M2 2 L23 11 L14.5 14.5 L11 23 Z" stroke-width="1.8" />
-            <path d="M2 2 L14.5 14.5" stroke="#ffd700" stroke-width="1.1" opacity="0.75" />
+            <path d="M2 2 L14.5 14.5" stroke="var(--accent-2)" stroke-width="1.1" opacity="0.75" />
             <circle class="nib-accent" cx="14.5" cy="14.5" r="2.1" />
         </svg>
     </div>
@@ -399,7 +527,7 @@
             </a>
 
             <!-- Laptop & Desktop Navigation -->
-            <div class="hidden lg:flex items-center gap-5 xl:gap-7 font-mono text-[10px] uppercase tracking-[0.15em] xl:tracking-[0.18em] text-silver">
+            <div class="hidden lg:flex items-center gap-4 xl:gap-6 font-mono text-[10px] uppercase tracking-[0.14em] xl:tracking-[0.17em] text-silver">
                 <a href="#home" class="hover:text-cyan transition-colors interactive">Home</a>
                 <a href="#about" class="hover:text-cyan transition-colors interactive">About</a>
                 <a href="#pillars" class="hover:text-cyan transition-colors interactive">Expertise</a>
@@ -411,10 +539,51 @@
                 <a href="#spotlights" class="hover:text-cyan transition-colors interactive">Spotlights</a>
             </div>
 
-            <!-- Mobile & Tablet Menu Button -->
-            <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2.5 rounded-lg border border-white/10 text-silver hover:text-cyan hover:border-cyan/40 transition-colors">
-                <i class="fa-solid fa-bars text-base" id="mobileMenuIcon"></i>
-            </button>
+            <!-- Theme & Gradient Controls + Mobile Menu -->
+            <div class="flex items-center gap-2 shrink-0 relative">
+                <!-- Gradient Color Wheel Toggle -->
+                <button id="wheelMenuBtn" type="button" aria-label="Customize text gradient with color wheel" title="Change Text Gradient" class="p-2 rounded-lg border border-white/10 hover:border-cyan/50 transition-all flex items-center justify-center interactive">
+                    <span class="w-4 h-4 rounded-full wheel-trigger-ring block shadow-sm"></span>
+                </button>
+
+                <!-- Dark / Light Mode Toggle -->
+                <button id="themeToggleBtn" type="button" aria-label="Toggle dark and light mode" title="Toggle Dark / Light Mode" class="p-2 rounded-lg border border-white/10 text-silver hover:text-cyan hover:border-cyan/50 transition-all flex items-center justify-center w-9 h-9 interactive">
+                    <i class="fa-solid fa-sun text-sm" id="themeToggleIcon"></i>
+                </button>
+
+                <!-- Mobile & Tablet Menu Button -->
+                <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg border border-white/10 text-silver hover:text-cyan hover:border-cyan/40 transition-colors w-9 h-9 flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-base" id="mobileMenuIcon"></i>
+                </button>
+
+                <!-- Gradient Color Wheel Popover -->
+                <div id="gradientWheelPopover" class="hidden absolute right-0 top-12 w-64 glass-card p-4 shadow-2xl z-50 border border-white/10">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-white">Text Gradient Wheel</span>
+                        <button id="resetGradientBtn" type="button" class="font-mono text-[9px] text-cyan hover:underline">Reset</button>
+                    </div>
+                    <div class="relative w-40 h-40 mx-auto mb-3 flex items-center justify-center">
+                        <canvas id="gradientWheelCanvas" width="160" height="160" class="w-40 h-40 rounded-full"></canvas>
+                        <div id="wheelKnob" class="w-4 h-4 rounded-full border-2 border-white shadow-md pointer-events-none absolute" style="left: 50%; top: 14%; transform: translate(-50%, -50%); background: var(--accent-1);"></div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-3 px-1">
+                        <div class="flex items-center gap-1.5">
+                            <span id="swatchPrimary" class="w-3.5 h-3.5 rounded-full border border-white/20" style="background: var(--accent-1);"></span>
+                            <span class="font-mono text-[9px] text-silver">Primary</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="swatchSecondary" class="w-3.5 h-3.5 rounded-full border border-white/20" style="background: var(--accent-2);"></span>
+                            <span class="font-mono text-[9px] text-silver">Secondary</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" class="gradient-preset h-6 rounded-md border border-white/15" data-c1="#00ffa3" data-c2="#ffd700" style="background: linear-gradient(90deg, #00ffa3, #ffd700);" title="Emerald & Gold"></button>
+                        <button type="button" class="gradient-preset h-6 rounded-md border border-white/15" data-c1="#00d2ff" data-c2="#7c3aed" style="background: linear-gradient(90deg, #00d2ff, #7c3aed);" title="Cyan & Violet"></button>
+                        <button type="button" class="gradient-preset h-6 rounded-md border border-white/15" data-c1="#ff6b6b" data-c2="#ffd93d" style="background: linear-gradient(90deg, #ff6b6b, #ffd93d);" title="Coral & Solar"></button>
+                        <button type="button" class="gradient-preset h-6 rounded-md border border-white/15" data-c1="#38bdf8" data-c2="#34d399" style="background: linear-gradient(90deg, #38bdf8, #34d399);" title="Ocean & Mint"></button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Mobile & Tablet Dropdown Drawer -->
@@ -440,13 +609,13 @@
             <!-- Left Text Content -->
             <div class="lg:col-span-7 text-center lg:text-left">
                 <div class="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full border border-cyan/30 bg-cyan/5 mb-4 sm:mb-5 reveal max-w-full">
-                    <div class="w-2 h-2 rounded-full bg-cyan animate-pulse shadow-[0_0_8px_#00ffa3] shrink-0"></div>
+                    <div class="w-2 h-2 rounded-full bg-cyan animate-pulse shadow-[0_0_8px_var(--accent-1)] shrink-0"></div>
                     <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-cyan leading-snug">Green Energy • Civil Engineering • Design</span>
                 </div>
 
-                <h1 class="font-cosmic font-extrabold text-[clamp(1.25rem,5.8vw,2.25rem)] sm:text-4xl md:text-5xl lg:text-[3rem] xl:text-6xl leading-[1.1] tracking-tight mb-3 reveal max-w-full px-1 sm:px-0">
-                    <span class="block drop-shadow-[0_0_15px_rgba(0,255,163,0.3)] animate-gradient-text pb-1">HARIVARSHAN</span>
-                    <span class="block drop-shadow-[0_0_15px_rgba(0,255,163,0.3)] animate-gradient-text" style="animation-delay: -2s;">K A</span>
+                <h1 class="font-cosmic font-extrabold text-[clamp(1.25rem,5.8vw,2.25rem)] sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-6xl leading-[1.08] tracking-tight mb-3 px-1 sm:px-0 reveal">
+                    <span class="block drop-shadow-[0_0_15px_rgba(var(--accent-1-comma),0.25)] animate-gradient-text pb-1">HARIVARSHAN</span>
+                    <span class="block drop-shadow-[0_0_15px_rgba(var(--accent-1-comma),0.25)] animate-gradient-text" style="animation-delay: -2s;">K A</span>
                 </h1>
 
                 <h2 class="font-tech text-base sm:text-xl md:text-2xl text-silver tracking-wider sm:tracking-widest uppercase mb-4 sm:mb-5 reveal min-h-[28px] md:min-h-[34px] flex items-center justify-center lg:justify-start">
@@ -489,7 +658,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-6 sm:mb-8 reveal">
                 <div class="inline-flex items-center gap-2 mb-1.5 justify-center">
-                    <div class="w-2 h-2 rounded-full bg-cyan animate-pulse shadow-[0_0_8px_#00ffa3]"></div>
+                    <div class="w-2 h-2 rounded-full bg-cyan animate-pulse shadow-[0_0_8px_var(--accent-1)]"></div>
                     <span class="font-mono text-xs text-cyan uppercase tracking-[0.3em]">RECENT UPDATES</span>
                 </div>
                 <h2 class="font-cosmic font-bold text-2xl sm:text-4xl lg:text-5xl text-white">NOTICEABLE <span class="text-neon">HIGHLIGHTS</span></h2>
@@ -515,7 +684,7 @@
                             <span class="font-mono text-[9px] text-purple bg-purple/10 px-2 py-1 rounded">Dec 7–18, 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">IISc Bengaluru Climate Training</h4>
-                        <p class="font-sans text-xs text-silver">Divecha Centre for Climate Change Training Program on Aerosols and Climate.</p>
+                        <p class="font-sans text-xs text-silver">10-day residential Training Program on Aerosols and Climate at Divecha Centre.</p>
                     </div>
 
                     <div class="glass-card interactive-card w-64 sm:w-80 flex-shrink-0 p-5 group">
@@ -524,7 +693,7 @@
                             <span class="font-mono text-[9px] text-cyan bg-cyan/10 px-2 py-1 rounded">Oct 26–30, 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">Winter School on Agrivoltaics</h4>
-                        <p class="font-sans text-xs text-silver">NASC, New Delhi • IWMI & ICAR-IARI under Indo-German Cooperation (IGCA).</p>
+                        <p class="font-sans text-xs text-silver">5-day program at NASC, New Delhi • IWMI & ICAR-IARI under Indo-German Cooperation (IGCA).</p>
                     </div>
 
                     <div class="glass-card interactive-card purple-hover w-64 sm:w-80 flex-shrink-0 p-5 group">
@@ -533,16 +702,16 @@
                             <span class="font-mono text-[9px] text-purple bg-purple/10 px-2 py-1 rounded">Jul–Dec 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">NPTEL Believer Star</h4>
-                        <p class="font-sans text-xs text-silver">Awarded for completing 4 NPTEL courses in Jul–Dec 2026, including Course Topper at IIT Roorkee.</p>
+                        <p class="font-sans text-xs text-silver">Awarded for completing 4 NPTEL courses in Jul–Dec 2026, including 84% (Topper 5%) at IIT Roorkee.</p>
                     </div>
 
                     <div class="glass-card interactive-card w-64 sm:w-80 flex-shrink-0 p-5 group">
                         <div class="flex justify-between items-start mb-3">
                             <i class="fa-solid fa-flask text-cyan text-lg group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[9px] text-silver bg-white/5 px-2 py-1 rounded">May–Jul 2026</span>
+                            <span class="font-mono text-[9px] text-silver bg-white/5 px-2 py-1 rounded">May 18 – Jul 17, 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">IIT Madras Research Intern</h4>
-                        <p class="font-sans text-xs text-silver">The Energy Consortium • Technical analysis of hydrogen storage in salt caverns.</p>
+                        <p class="font-sans text-xs text-silver">2-month internship at The Energy Consortium • Technical analysis of hydrogen storage in salt caverns.</p>
                     </div>
 
                     <div class="glass-card interactive-card purple-hover w-64 sm:w-80 flex-shrink-0 p-5 group">
@@ -572,7 +741,7 @@
                             <span class="font-mono text-[9px] text-purple bg-purple/10 px-2 py-1 rounded">Dec 7–18, 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">IISc Bengaluru Climate Training</h4>
-                        <p class="font-sans text-xs text-silver">Divecha Centre for Climate Change Training Program on Aerosols and Climate.</p>
+                        <p class="font-sans text-xs text-silver">10-day residential Training Program on Aerosols and Climate at Divecha Centre.</p>
                     </div>
 
                     <div class="glass-card interactive-card w-64 sm:w-80 flex-shrink-0 p-5 group">
@@ -581,7 +750,7 @@
                             <span class="font-mono text-[9px] text-cyan bg-cyan/10 px-2 py-1 rounded">Oct 26–30, 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">Winter School on Agrivoltaics</h4>
-                        <p class="font-sans text-xs text-silver">NASC, New Delhi • IWMI & ICAR-IARI under Indo-German Cooperation (IGCA).</p>
+                        <p class="font-sans text-xs text-silver">5-day program at NASC, New Delhi • IWMI & ICAR-IARI under Indo-German Cooperation (IGCA).</p>
                     </div>
 
                     <div class="glass-card interactive-card purple-hover w-64 sm:w-80 flex-shrink-0 p-5 group">
@@ -590,16 +759,16 @@
                             <span class="font-mono text-[9px] text-purple bg-purple/10 px-2 py-1 rounded">Jul–Dec 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">NPTEL Believer Star</h4>
-                        <p class="font-sans text-xs text-silver">Awarded for completing 4 NPTEL courses in Jul–Dec 2026, including Course Topper at IIT Roorkee.</p>
+                        <p class="font-sans text-xs text-silver">Awarded for completing 4 NPTEL courses in Jul–Dec 2026, including 84% (Topper 5%) at IIT Roorkee.</p>
                     </div>
 
                     <div class="glass-card interactive-card w-64 sm:w-80 flex-shrink-0 p-5 group">
                         <div class="flex justify-between items-start mb-3">
                             <i class="fa-solid fa-flask text-cyan text-lg group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[9px] text-silver bg-white/5 px-2 py-1 rounded">May–Jul 2026</span>
+                            <span class="font-mono text-[9px] text-silver bg-white/5 px-2 py-1 rounded">May 18 – Jul 17, 2026</span>
                         </div>
                         <h4 class="font-tech font-bold text-white text-base mb-1">IIT Madras Research Intern</h4>
-                        <p class="font-sans text-xs text-silver">The Energy Consortium • Technical analysis of hydrogen storage in salt caverns.</p>
+                        <p class="font-sans text-xs text-silver">2-month internship at The Energy Consortium • Technical analysis of hydrogen storage in salt caverns.</p>
                     </div>
 
                     <div class="glass-card interactive-card purple-hover w-64 sm:w-80 flex-shrink-0 p-5 group">
@@ -632,7 +801,7 @@
                         I am <strong class="text-white">Harivarshan K A</strong>, pursuing an <strong class="text-purple">M.Tech in Green Energy Technology</strong> at the Madanjeet School of Green Energy Technologies, Pondicherry University as a South Asian Foundation (SAF) Scholar (Sem 1 GPA: 8.22). I hold a <strong class="text-cyan">B.Tech in Civil Engineering</strong> (CGPA: 8.06) from Puducherry Technological University and was recognized as a <strong class="text-white">Top Performer for Puducherry (State/UT) in the TERI GO4Youth 2026</strong> examination.
                     </p>
                     <p>
-                        My work focuses on agrivoltaics modelling and simulation in Python and MATLAB, clean energy storage, climate analysis, and sustainable construction. I published the cover story <strong class="text-cyan">"What Gets Built Now in India Will Live Until 2075"</strong> in GRIHA Council's <em>Shashwat</em> magazine (Nov 2026), completed a Summer Research Internship at <strong class="text-cyan">The Energy Consortium, IIT Madras</strong> studying underground hydrogen storage in salt caverns, and participated in the <strong class="text-purple">Winter School on Agrivoltaics 2026</strong> (IWMI & ICAR-IARI) and the <strong class="text-cyan">Aerosols and Climate Training Program</strong> at IISc Bengaluru.
+                        My work focuses on solar energy and agrivoltaics modelling and simulation in Python, MATLAB, and PVsyst, clean energy storage, climate analysis, and sustainable construction. I published the cover story <strong class="text-cyan">"What Gets Built Now in India Will Live Until 2075"</strong> in GRIHA Council's <em>Shashwat</em> magazine (V13-2026), completed a Summer Research Internship at <strong class="text-cyan">The Energy Consortium, IIT Madras</strong> studying underground hydrogen storage in salt caverns, and participated in the <strong class="text-purple">Winter School on Agrivoltaics 2026</strong> (IWMI & ICAR-IARI) and the <strong class="text-cyan">Aerosols and Climate Training Program</strong> at IISc Bengaluru.
                     </p>
                     <p>
                         Alongside my engineering research, I have practical civil infrastructure experience from internships at <span class="text-white font-medium">PWD Puducherry, CMRL Chennai, and PSCDL Puducherry</span>. I also run <strong class="text-cyan">harrywhite</strong>, a graphic and brand design practice, and serve as Organizing Secretary of the <strong class="text-purple">UNITY Foundation</strong>.
@@ -658,7 +827,7 @@
                     </div>
                     <h3 class="font-tech text-xl font-bold text-white mb-1.5">Civil Engineering</h3>
                     <p class="font-mono text-[9px] text-cyan uppercase mb-3 tracking-wider">B.Tech Foundation</p>
-                    <p class="font-sans text-sm leading-relaxed text-silver">Proficient in AutoCAD, SketchUp, 2D and 3D design, quantity estimation, and tender document preparation and scrutiny for sustainable infrastructure projects.</p>
+                    <p class="font-sans text-sm leading-relaxed text-silver">Proficient in AutoCAD, SketchUp, 2D and 3D design, cost estimation, and tender document preparation and scrutiny for sustainable infrastructure projects.</p>
                 </div>
 
                 <!-- Green Energy (M.Tech) -->
@@ -668,7 +837,7 @@
                     </div>
                     <h3 class="font-tech text-xl font-bold text-white mb-1.5">Green Energy Technology</h3>
                     <p class="font-mono text-[9px] text-purple uppercase mb-3 tracking-wider">M.Tech Specialization</p>
-                    <p class="font-sans text-sm leading-relaxed text-silver">Skilled in MATLAB and Python modelling, climate analysis, AgriPV simulation, biomass estimation, remote sensing, energy systems, and energy policy.</p>
+                    <p class="font-sans text-sm leading-relaxed text-silver">Skilled in Python, MATLAB, and PVsyst modelling, solar energy & AgriPV simulation, climate analysis, biomass estimation, remote sensing, energy systems, and renewable energy policy.</p>
                 </div>
 
                 <!-- Graphic & Brand Design -->
@@ -688,32 +857,62 @@
     <section id="experience" class="w-full py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden">
         <div class="max-w-5xl mx-auto relative">
             <div class="text-center mb-6 sm:mb-10 reveal">
-                <span class="font-mono text-xs text-purple uppercase tracking-[0.3em] block mb-1.5">WORK & INTERNSHIPS</span>
+                <span class="font-mono text-xs text-purple uppercase tracking-[0.3em] block mb-1.5">WORK, INTERNSHIPS & TRAINING</span>
                 <h2 class="font-cosmic font-bold text-2xl sm:text-4xl lg:text-5xl text-white">PROFESSIONAL <span class="text-plasma">EXPERIENCE</span></h2>
             </div>
 
             <div class="relative space-y-6 md:space-y-8">
                 <!-- Continuous Timeline Axis -->
-                <div class="absolute top-0 bottom-0 left-[10px] md:left-1/2 w-[2px] bg-gradient-to-b from-[#00ffa3] via-[#ffd700] to-transparent md:-translate-x-1/2 opacity-40 z-0 rounded-full"></div>
+                <div class="absolute top-0 bottom-0 left-[10px] md:left-1/2 w-[2px] md:-translate-x-1/2 opacity-40 z-0 rounded-full" style="background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), transparent);"></div>
 
-                <!-- Experience 1: IIT Madras -->
+                <!-- Experience 1: IISc Bengaluru Climate Training -->
                 <div class="relative md:flex md:justify-between md:items-center w-full reveal group">
-                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-cyan rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-cyan group-hover:shadow-[0_0_15px_#00ffa3]"></div>
+                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-cyan rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-cyan group-hover:shadow-[0_0_15px_var(--accent-1)]"></div>
                     <div class="pl-9 md:pl-0 md:w-[45%] md:pr-8 text-left md:text-right mb-3 md:mb-0">
-                        <span class="font-mono text-[10px] text-cyan tracking-widest uppercase block mb-1">May 2026 — Jul 2026</span>
+                        <span class="font-mono text-[10px] text-cyan tracking-widest uppercase block mb-1">Dec 7–18, 2026</span>
+                        <h4 class="font-tech font-extrabold text-xl md:text-2xl animate-gradient-text leading-tight">Training Program on Aerosols and Climate</h4>
+                        <p class="font-mono text-[10px] text-silver mt-1">Divecha Centre for Climate Change, IISc Bengaluru</p>
+                    </div>
+                    <div class="pl-9 md:pl-0 md:w-[45%]">
+                        <div class="glass-card interactive-card p-5 sm:p-6">
+                            <p class="font-sans text-sm text-silver leading-relaxed">Completed a 10-day residential training program focused on atmospheric aerosols, radiative forcing, aerosol-cloud interactions, and regional climate impacts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 2: Winter School on Agrivoltaics -->
+                <div class="relative md:flex md:justify-between md:items-center md:flex-row-reverse w-full reveal group">
+                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-purple rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-purple group-hover:shadow-[0_0_15px_var(--accent-2)]"></div>
+                    <div class="pl-9 md:pl-0 md:w-[45%] md:pl-8 text-left mb-3 md:mb-0">
+                        <span class="font-mono text-[10px] text-purple tracking-widest uppercase block mb-1">Oct 26–30, 2026</span>
+                        <h4 class="font-tech font-extrabold text-xl md:text-2xl animate-gradient-text leading-tight" style="animation-delay: 0.4s;">Winter School on Agrivoltaics 2026</h4>
+                        <p class="font-mono text-[10px] text-silver mt-1">NASC, New Delhi • IWMI & ICAR-IARI (IGCA)</p>
+                    </div>
+                    <div class="pl-9 md:pl-0 md:w-[45%]">
+                        <div class="glass-card interactive-card purple-hover p-5 sm:p-6">
+                            <p class="font-sans text-sm text-silver leading-relaxed">Completed a 5-day winter school program under the Indo-German Cooperation on Agrivoltaics (IGCA), exploring dual-use solar PV design, land utilization, crop-energy synergy, and agrivoltaic system implementation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 3: IIT Madras -->
+                <div class="relative md:flex md:justify-between md:items-center w-full reveal group">
+                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-cyan rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-cyan group-hover:shadow-[0_0_15px_var(--accent-1)]"></div>
+                    <div class="pl-9 md:pl-0 md:w-[45%] md:pr-8 text-left md:text-right mb-3 md:mb-0">
+                        <span class="font-mono text-[10px] text-cyan tracking-widest uppercase block mb-1">May 18 – Jul 17, 2026</span>
                         <h4 class="font-tech font-extrabold text-xl md:text-2xl animate-gradient-text leading-tight">Summer Research Intern</h4>
                         <p class="font-mono text-[10px] text-silver mt-1">The Energy Consortium, IIT Madras • Chennai</p>
                     </div>
                     <div class="pl-9 md:pl-0 md:w-[45%]">
                         <div class="glass-card interactive-card p-5 sm:p-6">
-                            <p class="font-sans text-sm text-silver leading-relaxed">Conducted research on underground geological hydrogen storage in salt cavern formations, investigating techno-economic feasibility, safety parameters, and operational considerations compared with methane.</p>
+                            <p class="font-sans text-sm text-silver leading-relaxed">Completed a 2-month research internship on underground geological hydrogen storage in salt cavern formations, investigating techno-economic feasibility, safety parameters, and operational considerations compared with methane.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Experience 2: harrywhite -->
+                <!-- Experience 4: harrywhite -->
                 <div class="relative md:flex md:justify-between md:items-center md:flex-row-reverse w-full reveal group">
-                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-purple rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-purple group-hover:shadow-[0_0_15px_#ffd700]"></div>
+                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-purple rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-purple group-hover:shadow-[0_0_15px_var(--accent-2)]"></div>
                     <div class="pl-9 md:pl-0 md:w-[45%] md:pl-8 text-left mb-3 md:mb-0">
                         <span class="font-mono text-[10px] text-purple tracking-widest uppercase block mb-1">Jun 2024 — Present</span>
                         <h4 class="font-tech font-extrabold text-xl md:text-2xl animate-gradient-text leading-tight" style="animation-delay: 0.6s;">Founder & Proprietor</h4>
@@ -726,9 +925,9 @@
                     </div>
                 </div>
 
-                <!-- Experience 3: UNITY Foundation -->
+                <!-- Experience 5: UNITY Foundation -->
                 <div class="relative md:flex md:justify-between md:items-center w-full reveal group">
-                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-cyan rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-cyan group-hover:shadow-[0_0_15px_#00ffa3]"></div>
+                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-cyan rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-cyan group-hover:shadow-[0_0_15px_var(--accent-1)]"></div>
                     <div class="pl-9 md:pl-0 md:w-[45%] md:pr-8 text-left md:text-right mb-3 md:mb-0">
                         <span class="font-mono text-[10px] text-cyan tracking-widest uppercase block mb-1">Sep 2023 — Present</span>
                         <h4 class="font-tech font-extrabold text-xl md:text-2xl animate-gradient-text leading-tight" style="animation-delay: 1.2s;">Organizing Secretary</h4>
@@ -741,9 +940,9 @@
                     </div>
                 </div>
 
-                <!-- Experience 4: Techy Geeks -->
+                <!-- Experience 6: Techy Geeks -->
                 <div class="relative md:flex md:justify-between md:items-center md:flex-row-reverse w-full reveal group">
-                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-purple rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-purple group-hover:shadow-[0_0_15px_#ffd700]"></div>
+                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-purple rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-purple group-hover:shadow-[0_0_15px_var(--accent-2)]"></div>
                     <div class="pl-9 md:pl-0 md:w-[45%] md:pl-8 text-left mb-3 md:mb-0">
                         <span class="font-mono text-[10px] text-purple tracking-widest uppercase block mb-1">Jun 2023 — Jul 2023</span>
                         <h4 class="font-tech font-extrabold text-xl md:text-2xl animate-gradient-text leading-tight" style="animation-delay: 1.8s;">Graphic Design Intern</h4>
@@ -756,9 +955,9 @@
                     </div>
                 </div>
 
-                <!-- Experience 5: Civil Engineering Internships -->
+                <!-- Experience 7: Civil Engineering Internships -->
                 <div class="relative md:flex md:justify-between md:items-center w-full reveal group">
-                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-cyan rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-cyan group-hover:shadow-[0_0_15px_#00ffa3]"></div>
+                    <div class="absolute left-[11px] md:left-1/2 top-6 md:top-1/2 w-4 h-4 bg-void border-2 border-cyan rounded-full -translate-x-1/2 md:-translate-y-1/2 z-10 transition-all group-hover:scale-150 group-hover:bg-cyan group-hover:shadow-[0_0_15px_var(--accent-1)]"></div>
                     <div class="pl-9 md:pl-0 md:w-[45%] md:pr-8 text-left md:text-right mb-3 md:mb-0">
                         <span class="font-mono text-[10px] text-cyan tracking-widest uppercase block mb-1">Jan 2025 | May–Jun 2024 | May–Jun 2023</span>
                         <h4 class="font-tech font-extrabold text-xl md:text-2xl animate-gradient-text leading-tight" style="animation-delay: 2.4s;">Civil Engineering Intern</h4>
@@ -809,11 +1008,11 @@
                             <p class="font-mono text-[10px] text-silver mt-1">Puducherry Technological University, Puducherry</p>
                         </div>
                         <div class="flex flex-col items-end gap-1.5">
-                            <span class="font-mono text-[10px] text-purple bg-purple/10 px-2.5 py-1 rounded border border-purple/20">2021 – 2025</span>
+                            <span class="font-mono text-[10px] text-purple bg-purple/10 px-2.5 py-1 rounded border border-purple/20">Sep 2021 – May 2025</span>
                             <span class="font-mono text-[10px] text-cyan bg-cyan/10 px-2.5 py-1 rounded border border-cyan/20">CGPA: 8.06</span>
                         </div>
                     </div>
-                    <p class="font-sans text-sm leading-relaxed text-silver border-t border-white/10 pt-4">Undergraduate training in structural engineering, construction management, quantity estimation, and sustainable infrastructure. Served as NSS Team Leader and Secretary of the Department of Civil Engineering (EDIFICE'25 at JIGYASA 2025).</p>
+                    <p class="font-sans text-sm leading-relaxed text-silver border-t border-white/10 pt-4">Undergraduate training in AutoCAD, SketchUp, 2D and 3D design, cost estimation, and tender document preparation and scrutiny for infrastructure projects. Served as NSS Team Leader and Secretary of the Department of Civil Engineering (EDIFICE'25 at JIGYASA 2025).</p>
                 </div>
             </div>
 
@@ -829,12 +1028,12 @@
                         <div class="list-hover-item p-3 rounded-lg border-l-2 border-cyan/50">
                             <span class="font-mono text-[9px] text-cyan block mb-1">Dec 7–18, 2026 | Divecha Centre for Climate Change, IISc Bengaluru</span>
                             <p class="font-sans text-sm text-white font-medium">Training Program on Aerosols and Climate</p>
-                            <p class="font-sans text-[11px] text-silver mt-0.5">12-day residential training on atmospheric aerosols, radiative forcing, and regional climate impacts.</p>
+                            <p class="font-sans text-[11px] text-silver mt-0.5">10-day residential training program on atmospheric aerosols, radiative forcing, and regional climate impacts.</p>
                         </div>
                         <div class="list-hover-item p-3 rounded-lg border-l-2 border-purple/50">
                             <span class="font-mono text-[9px] text-purple block mb-1">Oct 26–30, 2026 | NASC, New Delhi (IWMI & ICAR-IARI)</span>
                             <p class="font-sans text-sm text-white font-medium">Winter School on Agrivoltaics 2026 (IGCA)</p>
-                            <p class="font-sans text-[11px] text-silver mt-0.5">Indo-German Cooperation program on dual-use solar PV integration and sustainable crop land management.</p>
+                            <p class="font-sans text-[11px] text-silver mt-0.5">5-day Indo-German Cooperation program on dual-use solar PV integration and sustainable crop land management.</p>
                         </div>
                         <div class="list-hover-item p-3 rounded-lg border-l-2 border-cyan/50">
                             <span class="font-mono text-[9px] text-cyan block mb-1">Sep 25, 2026 | Indian Green Building Council (IGBC), Chennai</span>
@@ -981,9 +1180,9 @@
                                     <span class="font-sans text-sm text-white font-medium block">Technologies for Clean and Renewable Energy Production</span>
                                     <span class="font-mono text-[9px] text-cyan block mt-0.5">Indian Institute of Technology Roorkee • Jul – Sep 2026</span>
                                 </div>
-                                <span class="font-mono text-[9px] text-cyan bg-cyan/10 px-2 py-1 rounded shrink-0">Course Topper</span>
+                                <span class="font-mono text-[9px] text-cyan bg-cyan/10 px-2 py-1 rounded shrink-0">84% • Topper 5%</span>
                             </div>
-                            <p class="font-sans text-[11px] text-silver mt-1.5">Covered solar, wind, bioenergy, and clean conversion technologies; recognized as Top Performer (Course Topper).</p>
+                            <p class="font-sans text-[11px] text-silver mt-1.5">Covered solar, wind, bioenergy, and clean conversion technologies; scored 84% and ranked among the Top 5% Toppers.</p>
                         </div>
 
                         <div class="list-hover-item p-3.5 rounded-lg border border-white/5 bg-white/5">
@@ -1112,7 +1311,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                 <!-- Project 1: Agri-PV -->
                 <div class="glass-card interactive-card purple-hover p-6 sm:p-7 reveal">
-                    <span class="font-mono text-[10px] text-purple tracking-widest uppercase block mb-2">M.Tech 3rd Semester Mini Project • Pondicherry University • Ongoing</span>
+                    <span class="font-mono text-[10px] text-purple tracking-widest uppercase block mb-2">M.Tech Mini Project • Pondicherry University • Dec 2026</span>
                     <h4 class="font-tech font-bold text-xl text-white mb-2.5 leading-tight">Studies on Agri-PV Systems Using Python and MATLAB Simulations</h4>
                     <p class="font-sans text-sm leading-relaxed text-silver mb-5">Designing efficient agrivoltaic power plants covering land utilization, energy yield, and economic assessment. Using Python, MATLAB, Excel, and Origin simulations to analyse solar panel shadow profiles, crop performance impact, and emission-based spectral response.</p>
                     <div class="flex gap-2 flex-wrap">
@@ -1124,7 +1323,7 @@
 
                 <!-- Project 2: IIT Madras Hydrogen Storage -->
                 <div class="glass-card interactive-card p-6 sm:p-7 reveal" style="transition-delay: 0.1s;">
-                    <span class="font-mono text-[10px] text-cyan tracking-widest uppercase block mb-2">The Energy Consortium • IIT Madras • May–Jul 2026</span>
+                    <span class="font-mono text-[10px] text-cyan tracking-widest uppercase block mb-2">The Energy Consortium • IIT Madras • May 18 – Jul 17, 2026</span>
                     <h4 class="font-tech font-bold text-xl text-white mb-2.5 leading-tight">Hydrogen Storage in Salt Caverns</h4>
                     <p class="font-sans text-sm leading-relaxed text-silver mb-5">Conducted technical analysis of underground geological hydrogen storage in salt cavern formations compared with methane, evaluating techno-economic feasibility, safety parameters, and operational considerations for large-scale clean energy storage.</p>
                     <div class="flex gap-2 flex-wrap">
@@ -1168,28 +1367,30 @@
 
             <!-- Comprehensive Skills & Tools Tags -->
             <div class="flex flex-wrap justify-center gap-2 md:gap-2.5 mb-6 sm:mb-8 reveal max-w-5xl mx-auto">
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Python</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">MATLAB</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">AutoCAD</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">SketchUp</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Origin</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Microsoft Excel</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Microsoft Word</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">PowerPoint Presentation</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Canva</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Figma</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Affinity Designer</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Inkscape</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Agri-PV Modelling</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Data Analysis & Visualization</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Remote Sensing</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Quantity Estimation</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Tender Documentation</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Technical Writing</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Leadership</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Communication</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Typography</span>
-                <span class="glass-card px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Branding</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Python</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">MATLAB</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">PVsyst</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">AutoCAD</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">SketchUp</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Origin</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Microsoft Excel</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Microsoft Word</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">PowerPoint Presentation</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Canva</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Figma</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Affinity Designer</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Inkscape</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Agri-PV Modelling</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Renewable Energy Policy</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Data Analysis & Visualization</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Remote Sensing</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Cost Estimation</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Tender Documentation</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Technical Writing</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Leadership</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Communication</span>
+                <span class="glass-card skill-pill interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-cyan/25">Typography</span>
+                <span class="glass-card skill-pill skill-pill-alt interactive px-3.5 py-2 font-mono text-[10px] font-normal text-white/90 border-purple/25">Branding</span>
             </div>
 
             <!-- Skill Category Cards -->
@@ -1197,7 +1398,7 @@
                 <div class="glass-card interactive-card p-6 flex justify-between items-center gap-4 group reveal">
                     <div>
                         <h4 class="font-tech font-bold text-white text-lg group-hover:text-cyan transition-colors">Engineering & Simulation</h4>
-                        <p class="font-mono text-[10px] text-silver mt-1">Python • MATLAB • Agri-PV • Climate & Energy</p>
+                        <p class="font-mono text-[10px] text-silver mt-1">Python • MATLAB • PVsyst • Agri-PV • Climate</p>
                     </div>
                     <i class="fa-solid fa-laptop-code text-2xl text-cyan card-icon shrink-0"></i>
                 </div>
@@ -1266,10 +1467,10 @@
                 <div class="glass-card interactive-card purple-hover p-6 reveal" style="transition-delay: 0.05s;">
                     <div class="flex justify-between items-center mb-3">
                         <i class="fa-solid fa-flask text-purple text-xl"></i>
-                        <span class="font-mono text-[9px] text-purple bg-purple/10 px-2 py-1 rounded">May–Jul 2026</span>
+                        <span class="font-mono text-[9px] text-purple bg-purple/10 px-2 py-1 rounded">May 18 – Jul 17, 2026</span>
                     </div>
                     <h4 class="font-tech font-bold text-white text-lg mb-2">IIT Madras Research Internship</h4>
-                    <p class="font-sans text-xs sm:text-sm text-silver leading-relaxed">Selected as a Summer Research Intern at The Energy Consortium, IIT Madras to investigate geological hydrogen storage in salt caverns.</p>
+                    <p class="font-sans text-xs sm:text-sm text-silver leading-relaxed">Selected for a 2-month Summer Research Internship at The Energy Consortium, IIT Madras to investigate geological hydrogen storage in salt caverns.</p>
                 </div>
 
                 <div class="glass-card interactive-card p-6 reveal" style="transition-delay: 0.1s;">
@@ -1278,7 +1479,7 @@
                         <span class="font-mono text-[9px] text-cyan bg-cyan/10 px-2 py-1 rounded">Oct 26–30, 2026</span>
                     </div>
                     <h4 class="font-tech font-bold text-white text-lg mb-2">Winter School on Agrivoltaics</h4>
-                    <p class="font-sans text-xs sm:text-sm text-silver leading-relaxed">Selected participant at NASC, New Delhi, co-organized by IWMI and ICAR-IARI under the Indo-German Cooperation on Agrivoltaics (IGCA).</p>
+                    <p class="font-sans text-xs sm:text-sm text-silver leading-relaxed">Selected participant for the 5-day winter school at NASC, New Delhi, co-organized by IWMI and ICAR-IARI under the Indo-German Cooperation on Agrivoltaics (IGCA).</p>
                 </div>
 
                 <div class="glass-card interactive-card purple-hover p-6 reveal" style="transition-delay: 0.15s;">
@@ -1287,7 +1488,7 @@
                         <span class="font-mono text-[9px] text-purple bg-purple/10 px-2 py-1 rounded">Dec 7–18, 2026</span>
                     </div>
                     <h4 class="font-tech font-bold text-white text-lg mb-2">IISc Bengaluru Climate Training</h4>
-                    <p class="font-sans text-xs sm:text-sm text-silver leading-relaxed">Selected for the residential Training Program on Aerosols and Climate hosted by the Divecha Centre for Climate Change, IISc Bengaluru.</p>
+                    <p class="font-sans text-xs sm:text-sm text-silver leading-relaxed">Selected for the 10-day residential Training Program on Aerosols and Climate hosted by the Divecha Centre for Climate Change, IISc Bengaluru.</p>
                 </div>
 
                 <div class="glass-card interactive-card p-6 reveal" style="transition-delay: 0.2s;">
@@ -1332,7 +1533,7 @@
                     <img src="Images/2.jpeg" alt="IIT Madras Internship Certificate" class="w-full h-full object-cover grayscale" onerror="this.src='https://placehold.co/600x400/030305/ffd700?text=IIT+Madras+Certificate'">
                     <div class="absolute bottom-0 w-full bg-gradient-to-t from-black via-black/85 to-transparent p-5">
                         <h4 class="font-tech font-bold text-white text-base sm:text-lg">IIT Madras Internship Certificate</h4>
-                        <p class="font-mono text-[10px] text-purple mt-1 uppercase tracking-wider">The Energy Consortium • May–Jul 2026</p>
+                        <p class="font-mono text-[10px] text-purple mt-1 uppercase tracking-wider">The Energy Consortium • May 18 – Jul 17, 2026</p>
                     </div>
                 </div>
 
@@ -1467,6 +1668,203 @@
     </footer>
 
     <script>
+        // 0. Theme (Dark / Light Mode) & Interactive Gradient Color Wheel
+        window.__portfolioTheme = {
+            accent1: '#00ffa3',
+            accent2: '#ffd700',
+            accent1Comma: '0, 255, 163',
+            accent2Comma: '255, 215, 0',
+            isLight: false,
+            onUpdate: []
+        };
+
+        (function initThemeAndWheel() {
+            const root = document.documentElement;
+            const themeBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeToggleIcon');
+            const wheelBtn = document.getElementById('wheelMenuBtn');
+            const wheelPopover = document.getElementById('gradientWheelPopover');
+            const wheelCanvas = document.getElementById('gradientWheelCanvas');
+            const wheelKnob = document.getElementById('wheelKnob');
+            const swatch1 = document.getElementById('swatchPrimary');
+            const swatch2 = document.getElementById('swatchSecondary');
+            const resetBtn = document.getElementById('resetGradientBtn');
+
+            function hexToRgb(hex) {
+                const clean = hex.replace('#', '');
+                const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+                return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+            }
+
+            function hslToHex(h, s, l) {
+                s /= 100; l /= 100;
+                const a = s * Math.min(l, 1 - l);
+                const f = n => {
+                    const k = (n + h / 30) % 12;
+                    const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+                    return Math.round(255 * color).toString(16).padStart(2, '0');
+                };
+                return `#${f(0)}${f(8)}${f(4)}`;
+            }
+
+            function applyGradientColors(c1, c2, save = true) {
+                const rgb1 = hexToRgb(c1);
+                const rgb2 = hexToRgb(c2);
+                root.style.setProperty('--accent-1', c1);
+                root.style.setProperty('--accent-2', c2);
+                root.style.setProperty('--accent-1-rgb', `${rgb1.r} ${rgb1.g} ${rgb1.b}`);
+                root.style.setProperty('--accent-2-rgb', `${rgb2.r} ${rgb2.g} ${rgb2.b}`);
+                root.style.setProperty('--accent-1-comma', `${rgb1.r}, ${rgb1.g}, ${rgb1.b}`);
+                root.style.setProperty('--accent-2-comma', `${rgb2.r}, ${rgb2.g}, ${rgb2.b}`);
+
+                if (swatch1) swatch1.style.background = c1;
+                if (swatch2) swatch2.style.background = c2;
+                if (wheelKnob) wheelKnob.style.background = c1;
+
+                window.__portfolioTheme.accent1 = c1;
+                window.__portfolioTheme.accent2 = c2;
+                window.__portfolioTheme.accent1Comma = `${rgb1.r}, ${rgb1.g}, ${rgb1.b}`;
+                window.__portfolioTheme.accent2Comma = `${rgb2.r}, ${rgb2.g}, ${rgb2.b}`;
+                window.__portfolioTheme.onUpdate.forEach(fn => fn(window.__portfolioTheme));
+
+                if (save) {
+                    try {
+                        localStorage.setItem('hka_grad_c1', c1);
+                        localStorage.setItem('hka_grad_c2', c2);
+                    } catch (_) {}
+                }
+            }
+
+            function applyThemeMode(isLight, save = true) {
+                root.classList.toggle('light-mode', isLight);
+                window.__portfolioTheme.isLight = isLight;
+                if (themeIcon) {
+                    themeIcon.classList.toggle('fa-sun', !isLight);
+                    themeIcon.classList.toggle('fa-moon', isLight);
+                }
+                // Adjust default emerald/gold for crisp contrast on light backgrounds if user hasn't picked a custom color
+                try {
+                    const hasCustom = !!localStorage.getItem('hka_grad_c1');
+                    if (!hasCustom) {
+                        applyGradientColors(isLight ? '#059669' : '#00ffa3', isLight ? '#d97706' : '#ffd700', false);
+                    }
+                } catch (_) {}
+
+                window.__portfolioTheme.onUpdate.forEach(fn => fn(window.__portfolioTheme));
+                if (save) {
+                    try { localStorage.setItem('hka_theme', isLight ? 'light' : 'dark'); } catch (_) {}
+                }
+            }
+
+            // Restore saved preferences
+            try {
+                const savedTheme = localStorage.getItem('hka_theme');
+                const savedC1 = localStorage.getItem('hka_grad_c1');
+                const savedC2 = localStorage.getItem('hka_grad_c2');
+                if (savedC1 && savedC2) applyGradientColors(savedC1, savedC2, false);
+                if (savedTheme === 'light') applyThemeMode(true, false);
+            } catch (_) {}
+
+            if (themeBtn) {
+                themeBtn.addEventListener('click', () => {
+                    applyThemeMode(!root.classList.contains('light-mode'));
+                });
+            }
+
+            // Draw Interactive HSL Color Wheel
+            if (wheelCanvas) {
+                const wCtx = wheelCanvas.getContext('2d');
+                const size = wheelCanvas.width;
+                const radius = size / 2;
+
+                function drawColorWheel() {
+                    if (!wCtx) return;
+                    wCtx.clearRect(0, 0, size, size);
+                    for (let angle = 0; angle < 360; angle += 1) {
+                        const start = (angle - 1) * Math.PI / 180;
+                        const end = (angle + 1) * Math.PI / 180;
+                        wCtx.beginPath();
+                        wCtx.moveTo(radius, radius);
+                        wCtx.arc(radius, radius, radius - 2, start, end);
+                        wCtx.closePath();
+                        const grad = wCtx.createRadialGradient(radius, radius, 8, radius, radius, radius - 2);
+                        grad.addColorStop(0, '#ffffff');
+                        grad.addColorStop(1, `hsl(${angle}, 95%, 52%)`);
+                        wCtx.fillStyle = grad;
+                        wCtx.fill();
+                    }
+                }
+                drawColorWheel();
+
+                let draggingWheel = false;
+                function pickFromWheel(clientX, clientY) {
+                    const rect = wheelCanvas.getBoundingClientRect();
+                    const cx = rect.width / 2;
+                    const cy = rect.height / 2;
+                    let dx = clientX - rect.left - cx;
+                    let dy = clientY - rect.top - cy;
+                    const maxR = cx - 4;
+                    const dist = Math.min(Math.hypot(dx, dy), maxR);
+                    const angleRad = Math.atan2(dy, dx);
+                    let hue = (angleRad * 180 / Math.PI + 360) % 360;
+                    const sat = Math.max(45, Math.min(100, (dist / maxR) * 100));
+                    const lightness = root.classList.contains('light-mode') ? 40 : 56;
+                    const secondaryHue = (hue + 55) % 360;
+
+                    const c1 = hslToHex(hue, sat, lightness);
+                    const c2 = hslToHex(secondaryHue, Math.min(100, sat + 5), root.classList.contains('light-mode') ? 44 : 58);
+                    applyGradientColors(c1, c2, true);
+
+                    if (wheelKnob) {
+                        const kx = cx + Math.cos(angleRad) * dist;
+                        const ky = cy + Math.sin(angleRad) * dist;
+                        wheelKnob.style.left = `${(kx / rect.width) * 100}%`;
+                        wheelKnob.style.top = `${(ky / rect.height) * 100}%`;
+                    }
+                }
+
+                wheelCanvas.addEventListener('pointerdown', (e) => {
+                    draggingWheel = true;
+                    wheelCanvas.setPointerCapture(e.pointerId);
+                    pickFromWheel(e.clientX, e.clientY);
+                });
+                wheelCanvas.addEventListener('pointermove', (e) => {
+                    if (!draggingWheel) return;
+                    pickFromWheel(e.clientX, e.clientY);
+                });
+                window.addEventListener('pointerup', () => { draggingWheel = false; });
+            }
+
+            if (wheelBtn && wheelPopover) {
+                wheelBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    wheelPopover.classList.toggle('hidden');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!wheelPopover.contains(e.target) && !wheelBtn.contains(e.target)) {
+                        wheelPopover.classList.add('hidden');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.gradient-preset').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    applyGradientColors(btn.dataset.c1, btn.dataset.c2, true);
+                });
+            });
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    try {
+                        localStorage.removeItem('hka_grad_c1');
+                        localStorage.removeItem('hka_grad_c2');
+                    } catch (_) {}
+                    const isLight = root.classList.contains('light-mode');
+                    applyGradientColors(isLight ? '#059669' : '#00ffa3', isLight ? '#d97706' : '#ffd700', false);
+                });
+            }
+        })();
+
         // 1. Mobile & Tablet Navigation Drawer
         (function initMobileMenu() {
             const btn = document.getElementById('mobileMenuBtn');
@@ -1596,7 +1994,7 @@
                         vy: Math.sin(angle) * speed,
                         size: 2.5 + Math.random() * 2.5,
                         life: 1,
-                        color: i % 2 === 0 ? '#00ffa3' : '#ffd700'
+                        color: i % 2 === 0 ? window.__portfolioTheme.accent1 : window.__portfolioTheme.accent2
                     });
                 }
             });
@@ -1630,8 +2028,8 @@
                         ctx.lineCap = 'round';
                         ctx.lineWidth = Math.max(0.8, progress * (isHovering ? 4.2 : 3.2));
                         ctx.strokeStyle = isHovering
-                            ? `rgba(255, 215, 0, ${alpha})`
-                            : `rgba(0, 255, 163, ${alpha})`;
+                            ? `rgba(${window.__portfolioTheme.accent2Comma}, ${alpha})`
+                            : `rgba(${window.__portfolioTheme.accent1Comma}, ${alpha})`;
                         ctx.stroke();
                     }
                 }
@@ -1779,6 +2177,18 @@
                 const particles = new THREE.Points(particleGeo, particleMat);
                 scene.add(particles);
 
+                function syncThreeTheme(themeState) {
+                    const bgHex = themeState.isLight ? 0xf4f7fb : 0x030305;
+                    scene.fog.color.setHex(bgHex);
+                    wireframeMaterial.color.set(themeState.accent1);
+                    wireframeMaterial.opacity = themeState.isLight ? 0.16 : 0.09;
+                    particleMat.color.set(themeState.accent2);
+                    particleMat.blending = themeState.isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+                    particleMat.opacity = themeState.isLight ? 0.65 : 0.55;
+                }
+                syncThreeTheme(window.__portfolioTheme);
+                window.__portfolioTheme.onUpdate.push(syncThreeTheme);
+
                 window.addEventListener('resize', () => {
                     camera.aspect = window.innerWidth / window.innerHeight;
                     camera.updateProjectionMatrix();
@@ -1830,7 +2240,7 @@
 
                         profileContainer.style.transform = `translate(${mouseOffsetX}px, ${mouseOffsetY + waveOffsetY}px)`;
                         const glowSpread = 20 + (Math.sin(time * 1.5) * 8);
-                        profileContainer.style.boxShadow = `0 ${16 + waveOffsetY}px ${glowSpread}px rgba(0, 255, 163, 0.35)`;
+                        profileContainer.style.boxShadow = `0 ${16 + waveOffsetY}px ${glowSpread}px rgba(${window.__portfolioTheme.accent1Comma}, 0.35)`;
                     }
 
                     time += 0.015;
